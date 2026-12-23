@@ -163,13 +163,6 @@
         <div class="q"><label class="l">Administradores (só auditorias)</label><input type="number" min="0" name="qtdAdmEsc"></div>
         <div class="q"><label class="l">Usuários do ProGestor (escritório)</label><input type="number" min="0" name="qtdUsuariosERP"></div>
       </div>
-      <div class="q"><label class="l">Os vendedores trabalham com parceiro / ajudante na rota?</label>
-        <div class="opts">
-          <label><input type="radio" name="parceiro" value="Sim">Sim</label>
-          <label><input type="radio" name="parceiro" value="Não">Não</label>
-        </div>
-        <p class="hint">O pedido permite selecionar o parceiro do vendedor.</p>
-      </div>
       <div class="q"><label class="l">Cada vendedor usa aparelho próprio?</label>
         <div class="opts">
           <label><input type="radio" name="aparelho" value="Aparelho próprio do vendedor">Próprio do vendedor</label>
@@ -185,9 +178,6 @@
       </div>
       <div class="q"><label class="l">Quem gera a contra-senha (liberações / unlock) para o vendedor?</label>
         <input type="text" name="quemContraSenha" placeholder="Ex.: gerente comercial, dono, escritório">
-        <div class="opts" style="margin-top:8px">
-          <label><input type="checkbox" name="contraSenhaOnline" value="Sim">Deseja contra-senha online</label>
-        </div>
       </div>
       <div class="obs"><label class="l">Observações</label><textarea name="obs_equipe" placeholder="Rotas, regiões, supervisores, quem confere o acerto..."></textarea></div>
     </div>
@@ -214,30 +204,15 @@
           <label><input type="radio" name="semanasExtras" value="Sim">Sim</label>
           <label><input type="radio" name="semanasExtras" value="Não">Não</label>
         </div></div>
-      <div class="q"><label class="l">Permite lançar pedido sem carga (fora da mercadoria carregada)?</label>
-        <div class="opts">
-          <label><input type="radio" name="pedidoSemCarga" value="Sim">Sim</label>
-          <label><input type="radio" name="pedidoSemCarga" value="Não">Não</label>
-        </div></div>
       <div class="q"><label class="l">Mercadoria devolvida no acerto volta para a carga e pode ser revendida na mesma viagem?</label>
         <div class="opts">
           <label><input type="radio" name="devolucaoAlimenta" value="Sim">Sim</label>
           <label><input type="radio" name="devolucaoAlimenta" value="Não">Não, volta para a empresa</label>
         </div></div>
-      <div class="q"><label class="l">Faz pedido de reposição no acerto (deixa nova mercadoria ao acertar)?</label>
-        <div class="opts">
-          <label><input type="radio" name="reposicao" value="Sim">Sim</label>
-          <label><input type="radio" name="reposicao" value="Não">Não</label>
-        </div></div>
       <div class="grid">
         <div class="q"><label class="l">Limite de valor do pedido de abertura (R$)</label><p class="hint">0 ou vazio = sem limite</p><input type="number" min="0" step="0.01" name="limiteAbertura"></div>
         <div class="q"><label class="l">Limite de valor do pedido de reposição (R$)</label><p class="hint">0 ou vazio = sem limite</p><input type="number" min="0" step="0.01" name="limiteReposicao"></div>
       </div>
-      <div class="q"><label class="l">Vendedor solicita reabastecimento (pedido de compra) pelo app?</label>
-        <div class="opts">
-          <label><input type="radio" name="pedidoCompra" value="Sim">Sim</label>
-          <label><input type="radio" name="pedidoCompra" value="Não">Não</label>
-        </div></div>
       <div class="obs"><label class="l">Observações</label><textarea name="obs_ciclo" placeholder="Calendário de viagens, feriados, regiões com ciclos diferentes..."></textarea></div>
     </div>
   </section>
@@ -246,16 +221,13 @@
   <section class="card" id="s-comissao" data-titulo="Comissões e vendas">
     <div class="card-h"><div class="num">4</div><div><h2>Comissões e modalidades de venda</h2><p>Marque as modalidades usadas e informe as faixas de comissão</p></div></div>
     <div class="card-b">
-      <div class="info">Cada faixa corresponde a um cadastro de comissão de distribuição no ProGestor: <b>percentual</b>, <b>grupo de produto</b> (opcional) e <b>valor mínimo/máximo do pedido</b>. Pode haver várias faixas por tipo.</div>
+      <div class="info">Informe os percentuais de comissão utilizados em cada tipo. Pode haver mais de um percentual por tipo; o vendedor escolhe a comissão da cliente no app.</div>
 
       <div class="com-box" data-tipo="Mercadoria">
         <div class="head"><input type="checkbox" name="com_Mercadoria" value="Sim"><h4>Mercadoria</h4><small>Comissão paga em peças</small></div>
         <div class="body">
           <p class="hint">A comissão da cliente é paga em produtos: no acerto ela escolhe peças até o valor da comissão.</p>
           <div class="faixas-wrap"></div>
-          <div class="q"><label class="l">Mostrar valores de comissão na impressão?</label>
-            <div class="opts"><label><input type="radio" name="mercImprime" value="Sim">Sim</label><label><input type="radio" name="mercImprime" value="Não">Não</label></div></div>
-          <div class="q"><label class="l">Existem produtos que não podem ser escolhidos como comissão?</label><input type="text" name="mercRestricao"></div>
         </div>
       </div>
 
@@ -286,48 +258,29 @@
         <div class="body">
           <p class="hint">Venda paga integralmente no ato, lançada para o cliente balcão, com desconto pelo percentual cadastrado.</p>
           <div class="faixas-wrap"></div>
-          <div class="q"><label class="l">Cliente balcão já está cadastrado no ProGestor? (código)</label><input type="text" name="clienteBalcao" placeholder="Código do cliente balcão" style="max-width:260px"></div>
+          <div class="q"><label class="l">Cliente balcão já está cadastrado no ProGestor? (código)</label>
+            <p class="hint">O cliente balcão precisa estar cadastrado com o CPF <b>000.000.000-00</b>.</p>
+            <input type="text" name="clienteBalcao" placeholder="Código do cliente balcão" style="max-width:260px">
+            <div class="opts" style="margin-top:8px"><label><input type="checkbox" name="balcaoCpfOk" value="Sim">CPF do cliente balcão conferido (000.000.000-00)</label></div></div>
           <div class="q"><label class="l">Registrar o nome do comprador na venda à vista?</label>
             <div class="opts"><label><input type="radio" name="vvComprador" value="Sim">Sim</label><label><input type="radio" name="vvComprador" value="Não">Não</label></div></div>
         </div>
       </div>
 
-      <div class="q" style="margin-top:18px"><label class="l">A comissão é definida por cliente (cliente pode ter percentual diferente)?</label>
-        <div class="opts"><label><input type="radio" name="comPorCliente" value="Sim">Sim</label><label><input type="radio" name="comPorCliente" value="Não">Não</label></div></div>
-      <div class="q"><label class="l">O vendedor pode alterar a comissão da cliente no app?</label>
-        <div class="opts"><label><input type="radio" name="alteraComissao" value="Sim">Sim</label><label><input type="radio" name="alteraComissao" value="Não">Não</label></div></div>
-      <div class="q"><label class="l">Como é a comissão do vendedor (remuneração)?</label><textarea name="comissaoVendedor" placeholder="Ex.: % sobre o recebido, valor fixo por cliente, por meta..."></textarea></div>
+      <div class="q" style="margin-top:18px"><label class="l">Como é a comissão do vendedor (remuneração)?</label><textarea name="comissaoVendedor" placeholder="Ex.: % sobre o recebido, valor fixo por cliente, por meta..."></textarea></div>
       <div class="obs"><label class="l">Observações</label><textarea name="obs_comissao" placeholder="Brindes, peças com defeito, sujas, regras especiais de comissão..."></textarea></div>
     </div>
   </section>
 
   <!-- 5 -->
   <section class="card" id="s-cliente" data-titulo="Clientes e crédito">
-    <div class="card-h"><div class="num">5</div><div><h2>Clientes, crédito e bloqueios</h2><p>Regras para liberar mercadoria às clientes</p></div></div>
+    <div class="card-h"><div class="num">5</div><div><h2>Clientes e crédito</h2><p>Regras para liberar mercadoria às clientes</p></div></div>
     <div class="card-b">
-      <div class="q"><label class="l">Bloquear pedido de cliente com cadastro incompleto?</label>
-        <div class="opts"><label><input type="radio" name="bloqCadastro" value="Sim">Sim</label><label><input type="radio" name="bloqCadastro" value="Não">Não</label></div></div>
-      <div class="q"><label class="l">Bloquear pedido para cliente com débito em aberto?</label>
-        <div class="opts"><label><input type="radio" name="bloqDebito" value="Sim">Sim</label><label><input type="radio" name="bloqDebito" value="Não">Não</label></div></div>
-      <div class="q"><label class="l">Travar edição do pedido depois de impresso?</label>
-        <div class="opts"><label><input type="radio" name="travaImpresso" value="Sim">Sim</label><label><input type="radio" name="travaImpresso" value="Não">Não</label></div>
-        <p class="hint">Com a trava, alterações dependem de auditoria / liberação.</p></div>
-      <div class="q"><label class="l">Lista negra: bloquear clientes com débito de</label>
-        <div class="opts">
-          <label><input type="checkbox" name="listaNegra" value="outro vendedor">Outro vendedor</label>
-          <label><input type="checkbox" name="listaNegra" value="outra unidade">Outra unidade</label>
-          <label><input type="checkbox" name="listaNegra" value="débito avulso">Débito avulso</label>
-        </div></div>
+      <div class="info"><b>Padrão do sistema (já habilitado):</b> bloqueio de cliente com cadastro incompleto, bloqueio de pedido para cliente com débito em aberto, trava de edição do pedido impresso (alterações via auditoria) e lista negra considerando débitos de outro vendedor, outra unidade e avulsos.</div>
       <div class="q"><label class="l">Permite cliente sem CPF (gerar CPF no app)?</label>
         <div class="opts"><label><input type="radio" name="cpfGerado" value="Sim">Sim</label><label><input type="radio" name="cpfGerado" value="Não">Não</label></div>
         <p class="hint">Imprime aviso legal no comprovante; a responsabilidade pelos dados é da empresa.</p></div>
-      <div class="q"><label class="l">Deseja consulta automática de CPF (integração de documento)?</label>
-        <div class="opts"><label><input type="radio" name="consultaCpf" value="Sim">Sim</label><label><input type="radio" name="consultaCpf" value="Não">Não</label></div></div>
-      <div class="q"><label class="l">Trabalha com indicação de clientes (cliente indica cliente)?</label>
-        <div class="opts"><label><input type="radio" name="indicacao" value="Sim">Sim</label><label><input type="radio" name="indicacao" value="Não">Não</label></div></div>
-      <div class="q"><label class="l">Débitos (pepinos) podem ser cobrados por outro vendedor?</label>
-        <div class="opts"><label><input type="radio" name="cobraOutroVend" value="Sim">Sim</label><label><input type="radio" name="cobraOutroVend" value="Não">Não</label></div></div>
-      <div class="obs"><label class="l">Observações</label><textarea name="obs_cliente" placeholder="Análise de crédito, consulta SPC/Serasa, limite por cliente..."></textarea></div>
+      <div class="obs"><label class="l">Observações</label><textarea name="obs_cliente" placeholder="Análise de crédito, consulta SPC/Serasa, exceções aos bloqueios..."></textarea></div>
     </div>
   </section>
 
@@ -335,19 +288,6 @@
   <section class="card" id="s-fin" data-titulo="Recebimento e financeiro">
     <div class="card-h"><div class="num">6</div><div><h2>Recebimento e financeiro</h2><p>Como o dinheiro chega à empresa</p></div></div>
     <div class="card-b">
-      <div class="q"><label class="l">Formas de recebimento das clientes</label>
-        <div class="opts">
-          <label><input type="checkbox" name="formasReceb" value="Dinheiro">Dinheiro</label>
-          <label><input type="checkbox" name="formasReceb" value="PIX">PIX</label>
-          <label><input type="checkbox" name="formasReceb" value="Boleto">Boleto</label>
-          <label><input type="checkbox" name="formasReceb" value="Cartão">Cartão</label>
-          <label><input type="checkbox" name="formasReceb" value="Depósito / transferência">Depósito</label>
-        </div></div>
-      <div class="q"><label class="l">Deseja gerar PIX / boleto pelo app (integração bancária)?</label>
-        <div class="opts"><label><input type="radio" name="integracaoPag" value="Sim">Sim</label><label><input type="radio" name="integracaoPag" value="Não">Não</label></div>
-        <input type="text" name="banco" placeholder="Banco / gateway utilizado" style="margin-top:8px"></div>
-      <div class="q"><label class="l">Cliente paga entrada (adiantamento) no pedido?</label>
-        <div class="opts"><label><input type="radio" name="adiantamento" value="Sim">Sim</label><label><input type="radio" name="adiantamento" value="Não">Não</label></div></div>
       <div class="q"><label class="l">Pagamento parcial depois do acerto (acerto extra) é comum?</label>
         <div class="opts"><label><input type="radio" name="acertoExtra" value="Sim">Sim</label><label><input type="radio" name="acertoExtra" value="Não">Não</label></div></div>
       <div class="q"><label class="l">Vendedor envia comprovantes pelo app</label>
@@ -357,8 +297,6 @@
           <label><input type="checkbox" name="comprovantes" value="Combustível">Combustível</label>
           <label><input type="checkbox" name="comprovantes" value="Não utiliza">Não utiliza</label>
         </div></div>
-      <div class="q"><label class="l">Controla veículo (placa / KM) por viagem?</label>
-        <div class="opts"><label><input type="radio" name="veiculo" value="Sim">Sim</label><label><input type="radio" name="veiculo" value="Não">Não</label></div></div>
       <div class="q"><label class="l">Como é feita a prestação de contas do vendedor ao voltar?</label><textarea name="prestacaoContas" placeholder="Conferência de caixa, devolução da carga, quem confere..."></textarea></div>
       <div class="obs"><label class="l">Observações</label><textarea name="obs_fin"></textarea></div>
     </div>
@@ -366,15 +304,9 @@
 
   <!-- 7 -->
   <section class="card" id="s-campo" data-titulo="Operação em campo">
-    <div class="card-h"><div class="num">7</div><div><h2>Operação em campo</h2><p>Impressão, internet e rotina do vendedor</p></div></div>
+    <div class="card-h"><div class="num">7</div><div><h2>Operação em campo</h2><p>Impressão e internet nas rotas</p></div></div>
     <div class="card-b">
-      <div class="q"><label class="l">Imprime comprovantes para a cliente?</label>
-        <div class="opts">
-          <label><input type="radio" name="impressao" value="Impressora térmica Bluetooth">Impressora Bluetooth</label>
-          <label><input type="radio" name="impressao" value="PDF / WhatsApp">PDF / WhatsApp</label>
-          <label><input type="radio" name="impressao" value="Não imprime">Não imprime</label>
-        </div>
-        <input type="text" name="modeloImpressora" placeholder="Modelo da impressora" style="margin-top:8px"></div>
+      <div class="q"><label class="l">Modelo da impressora Bluetooth</label><input type="text" name="modeloImpressora" placeholder="Ex.: modelo / marca da impressora térmica"></div>
       <div class="q"><label class="l">Texto fixo no rodapé do pedido impresso</label><textarea name="textoImpressao" placeholder="Ex.: termos do condicional, telefone da empresa"></textarea></div>
       <div class="q"><label class="l">Qualidade da internet nas rotas</label>
         <div class="opts">
@@ -382,28 +314,7 @@
           <label><input type="radio" name="internet" value="Instável">Instável</label>
           <label><input type="radio" name="internet" value="Sem sinal em boa parte da rota">Sem sinal em boa parte</label>
         </div>
-        <p class="hint">O app trabalha offline e sincroniza entre 06:00 e 00:00 (horário de Brasília).</p></div>
-      <div class="q"><label class="l">Com que frequência o vendedor envia os dados?</label>
-        <select name="freqEnvio"><option value=""></option><option>Várias vezes ao dia</option><option>Uma vez ao dia</option><option>Só no fim da viagem</option></select></div>
-      <div class="q"><label class="l">Registra localização (GPS) das clientes?</label>
-        <div class="opts"><label><input type="radio" name="gps" value="Sim">Sim</label><label><input type="radio" name="gps" value="Não">Não</label></div></div>
-      <div class="q"><label class="l">Que situações precisam de auditoria / autorização do administrador?</label>
-        <div class="opts">
-          <label><input type="checkbox" name="auditorias" value="Editar pedido já impresso">Editar pedido impresso</label>
-          <label><input type="checkbox" name="auditorias" value="Pedido acima do limite">Pedido acima do limite</label>
-          <label><input type="checkbox" name="auditorias" value="Venda para cliente com débito">Cliente com débito</label>
-          <label><input type="checkbox" name="auditorias" value="Alteração de comissão">Alterar comissão</label>
-          <label><input type="checkbox" name="auditorias" value="Exclusão de pedido / débito">Excluir pedido/débito</label>
-        </div>
-        <input type="text" name="auditoriasOutras" placeholder="Outras situações" style="margin-top:8px"></div>
-      <div class="q"><label class="l">Relatórios usados no fechamento</label>
-        <div class="opts">
-          <label><input type="checkbox" name="relatorios" value="Resumo da semana">Resumo da semana</label>
-          <label><input type="checkbox" name="relatorios" value="Resumo diário">Resumo diário</label>
-          <label><input type="checkbox" name="relatorios" value="Caixa da semana">Caixa da semana</label>
-          <label><input type="checkbox" name="relatorios" value="Acertos e cobranças detalhadas">Acertos e cobranças</label>
-          <label><input type="checkbox" name="relatorios" value="Informações dos produtos">Informações dos produtos</label>
-        </div></div>
+        <p class="hint">O app trabalha offline; o envio deve ser feito a cada lançamento e obrigatoriamente a cada 12 horas (janela de 06:00 às 00:00, horário de Brasília).</p></div>
       <div class="obs"><label class="l">Observações</label><textarea name="obs_campo"></textarea></div>
     </div>
   </section>
@@ -465,10 +376,7 @@ secoes.forEach(s=>obs.observe(s));
 /* ---------- Faixas de comissão ---------- */
 function linhaFaixa(tipo, d={}){
   const tr = document.createElement('tr');
-  tr.innerHTML = `<td><input type="number" step="0.01" min="0" data-k="perc" placeholder="%" value="${d.perc??''}"></td>
-    <td><input type="text" data-k="grupo" placeholder="Todos" value="${d.grupo??''}"></td>
-    <td><input type="number" step="0.01" min="0" data-k="min" placeholder="0,00" value="${d.min??''}"></td>
-    <td><input type="number" step="0.01" min="0" data-k="max" placeholder="sem limite" value="${d.max??''}"></td>
+  tr.innerHTML = `<td><input type="number" step="0.01" min="0" data-k="perc" placeholder="%" value="${d.perc??''}" style="max-width:220px"></td>
     <td style="width:40px"><button type="button" class="btn btn-x" title="Remover">×</button></td>`;
   tr.querySelector('button').onclick = ()=>{ tr.remove(); salvar(); };
   return tr;
@@ -476,8 +384,8 @@ function linhaFaixa(tipo, d={}){
 document.querySelectorAll('.com-box').forEach(box=>{
   const tipo = box.dataset.tipo;
   box.querySelector('.faixas-wrap').innerHTML = `
-    <table class="faixas"><thead><tr><th>Comissão / desconto (%)</th><th>Grupo de produto</th><th>Valor mín. pedido (R$)</th><th>Valor máx. pedido (R$)</th><th></th></tr></thead><tbody></tbody></table>
-    <button type="button" class="btn btn-o btn-sm">+ Adicionar faixa</button>`;
+    <table class="faixas"><thead><tr><th>Comissão / desconto (%)</th><th></th></tr></thead><tbody></tbody></table>
+    <button type="button" class="btn btn-o btn-sm">+ Adicionar percentual</button>`;
   const tbody = box.querySelector('tbody');
   box.querySelector('.faixas-wrap .btn').onclick = ()=>{ tbody.appendChild(linhaFaixa(tipo)); };
   const chk = box.querySelector('.head input');
@@ -591,10 +499,8 @@ function gerar(){
   linha('Administradores só p/ auditoria (perfil AdmEscritorio)', nAE);
   linha('Total de usuários no app', nVend+nVA+nAE);
   linha('Usuários do ProGestor', nv(d.qtdUsuariosERP));
-  linha('Trabalha com parceiro na rota', sn(d.parceiro));
   linha('Aparelhos', nv(d.aparelho) + (d.so?.length? ' · '+d.so.join('/'):''));
   linha('Quem gera contra-senha', nv(d.quemContraSenha));
-  linha('Contra-senha online', d.contraSenhaOnline==='Sim'?'SIM':'NÃO');
   observ(d.obs_equipe);
 
   titulo('2. Ciclo da carga e acerto');
@@ -603,12 +509,9 @@ function gerar(){
   linha('Duração da rota', nv(d.duracaoRota));
   linha('Quem monta a carga', nv(d.quemMontaCarga));
   linha('Acerta semanas extras na viagem', sn(d.semanasExtras));
-  linha('Pedido sem carga', sn(d.pedidoSemCarga));
   linha('Devolução alimenta a carga', sn(d.devolucaoAlimenta));
-  linha('Pedido de reposição no acerto', sn(d.reposicao));
   linha('Limite pedido de abertura', brl(d.limiteAbertura));
   linha('Limite pedido de reposição', brl(d.limiteReposicao));
-  linha('Pedido de compra pelo app', sn(d.pedidoCompra));
   observ(d.obs_ciclo);
 
   titulo('3. Comissões e modalidades de venda');
@@ -616,55 +519,35 @@ function gerar(){
   ativos.forEach(t=>{
     add('', `  [${t}]`);
     const fx = (d.faixas[t]||[]).filter(x=>x.perc!=='');
-    if(!fx.length){ add('    (faixas não informadas)'); alertas.push(['erro',`Comissão "${t}" marcada sem percentual informado.`]); }
-    fx.forEach((x,i)=>add(`    Faixa ${i+1}: ${x.perc}% · grupo: ${x.grupo||'todos'} · pedido de ${brl(x.min).replace('sem limite','R$ 0,00')} até ${brl(x.max)}`));
-    if(t==='Mercadoria'){
-      add(`    Mostrar comissão na impressão: ${sn(d.mercImprime)}`);
-      if(d.mercRestricao) add(`    Restrição de produtos: ${d.mercRestricao}`);
-    }
+    if(!fx.length){ add('    (percentual não informado)'); alertas.push(['erro',`Comissão "${t}" marcada sem percentual informado.`]); }
+    else add(`    Percentuais: ${fx.map(x=>x.perc+'%').join(' · ')}`);
     if(t==='Venda Direta'){
       add(`    Retirar desconto se pago fora do prazo: ${sn(d.vdEstorno)}`);
       if(d.vdEstorno==='Sim') add(`    Semanas de tolerância após a cobrança: ${nv(d.vdSemanasTolerancia)}`);
     }
     if(t==='Venda a Vista'){
-      add(`    Cliente balcão: ${nv(d.clienteBalcao)}`);
+      add(`    Cliente balcão: ${nv(d.clienteBalcao)} · CPF 000.000.000-00 conferido: ${d.balcaoCpfOk==='Sim'?'SIM':'NÃO'}`);
       add(`    Registrar nome do comprador: ${sn(d.vvComprador)}`);
     }
   });
-  linha('Comissão definida por cliente', sn(d.comPorCliente));
-  linha('Vendedor altera comissão no app', sn(d.alteraComissao));
   linha('Remuneração do vendedor', nv(d.comissaoVendedor));
   observ(d.obs_comissao);
 
-  titulo('4. Clientes, crédito e bloqueios');
-  linha('Bloqueia cadastro incompleto', sn(d.bloqCadastro));
-  linha('Bloqueia pedido de cliente com débito', sn(d.bloqDebito));
-  linha('Trava pedido impresso', sn(d.travaImpresso));
-  linha('Lista negra considera débito de', nv(d.listaNegra));
+  titulo('4. Clientes e crédito');
+  linha('Bloqueios padrão', 'cadastro incompleto, cliente com débito, pedido impresso travado, lista negra (outro vendedor / outra unidade / avulso)');
   linha('Permite CPF gerado', sn(d.cpfGerado));
-  linha('Consulta automática de CPF', sn(d.consultaCpf));
-  linha('Trabalha com indicação', sn(d.indicacao));
-  linha('Outro vendedor cobra débitos', sn(d.cobraOutroVend));
   observ(d.obs_cliente);
 
   titulo('5. Recebimento e financeiro');
-  linha('Formas de recebimento', nv(d.formasReceb));
-  linha('Integração PIX/boleto no app', sn(d.integracaoPag) + (d.banco? ' — '+d.banco:''));
-  linha('Adiantamento no pedido', sn(d.adiantamento));
   linha('Acerto extra (pagamento posterior)', sn(d.acertoExtra));
   linha('Comprovantes pelo app', nv(d.comprovantes));
-  linha('Controle de veículo (placa/KM)', sn(d.veiculo));
   linha('Prestação de contas', nv(d.prestacaoContas));
   observ(d.obs_fin);
 
   titulo('6. Operação em campo');
-  linha('Impressão', nv(d.impressao) + (d.modeloImpressora? ' — '+d.modeloImpressora:''));
+  linha('Impressora', nv(d.modeloImpressora));
   linha('Texto no rodapé do pedido', nv(d.textoImpressao));
   linha('Internet nas rotas', nv(d.internet));
-  linha('Frequência de envio dos dados', nv(d.freqEnvio));
-  linha('Registra GPS', sn(d.gps));
-  linha('Situações com auditoria', nv([...(d.auditorias||[]), d.auditoriasOutras].filter(Boolean)));
-  linha('Relatórios de fechamento', nv(d.relatorios));
   observ(d.obs_campo);
 
   titulo('7. Fluxo de trabalho');
@@ -676,42 +559,32 @@ function gerar(){
   titulo('8. Configurações a habilitar (ProGestor → Configurações)');
   const cfg = [];
   if(d.semanasAcerto) cfg.push(`Semanas de distribuição (prazo do acerto): ${d.semanasAcerto}`);
-  if(d.pedidoSemCarga) cfg.push(`Distribuição — pedido sem carga: ${d.pedidoSemCarga==='Sim'?'S':'N'}`);
   if(d.limiteAbertura||d.limiteReposicao) cfg.push(`Limites sacoleiro — abertura: ${brl(d.limiteAbertura)} · reposição: ${brl(d.limiteReposicao)}`);
   ativos.forEach(t=>{
-    (d.faixas[t]||[]).filter(x=>x.perc!=='').forEach(x=>cfg.push(`Comissão de distribuição: tipo "${t}" ${x.perc}%${x.grupo?' grupo '+x.grupo:''}${x.min?' mín '+x.min:''}${x.max?' máx '+x.max:''}`));
+    const fx = (d.faixas[t]||[]).filter(x=>x.perc!=='');
+    if(fx.length) cfg.push(`Comissão de distribuição "${t}": ${fx.map(x=>x.perc+'%').join(' · ')}`);
   });
-  if(tipos['Venda a Vista']==='Sim') cfg.push(`Cliente balcão (venda à vista): ${d.clienteBalcao||'CADASTRAR'}`);
+  if(tipos['Venda a Vista']==='Sim') cfg.push(`Cliente balcão (venda à vista): ${d.clienteBalcao||'CADASTRAR'} — CPF 000.000.000-00`);
   if(tipos['Venda Direta']==='Sim' && d.vdEstorno==='Sim') cfg.push(`[NOVA] Venda Direta — estorno do desconto fora do prazo: S · semanas de tolerância: ${d.vdSemanasTolerancia||0}`);
-  const perm = [];
-  if(d.alteraComissao==='Sim') perm.push('Alterar Comissão de Clientes');
+  const perm = ['Alterar Comissão de Clientes','Bloqueia Cadastro Incompleto de Clientes','Bloqueia Pedido Clientes com Débito','Trava Pedido Impresso'];
   if(d.devolucaoAlimenta==='Sim') perm.push('Devolução Alimenta Carga');
-  if(d.bloqCadastro==='Sim') perm.push('Bloqueia Cadastro Incompleto de Clientes');
-  if(d.bloqDebito==='Sim') perm.push('Bloqueia Pedido Clientes com Débito');
-  if(d.travaImpresso==='Sim') perm.push('Trava Pedido Impresso');
   if(d.cpfGerado==='Sim') perm.push('Permite CPF Gerado');
-  if(perm.length) cfg.push('Permissões do mobile (distribuição): ' + perm.join(' · '));
-  const api = [];
-  if(d.integracaoPag==='Sim') api.push('integração de pagamento (PIX/boleto)');
-  if(d.consultaCpf==='Sim') api.push('integração de consulta de CPF');
-  if(d.contraSenhaOnline==='Sim') api.push('contra-senha online');
-  if(api.length) cfg.push('Configurar na instância da API da unidade: ' + api.join(', '));
+  cfg.push('Permissões do mobile (distribuição): ' + perm.join(' · '));
   cfg.push(`Usuários no Controldesk: ${nVend} Vendedor · ${nVA} Administrador · ${nAE} AdmEscritorio (liberar DeviceID de cada aparelho)`);
   cfg.forEach(c=>add('  ☐ '+c));
 
   /* ----- Alertas / pontos de atenção ----- */
   if(nVend+nVA+nAE===0) alertas.push(['alerta','Quantidade de usuários do app não informada.']);
-  if(nVA+nAE===0 && nVend>0) alertas.push(['erro','Nenhum administrador no app: ninguém conseguirá autorizar auditorias pelo celular.']);
+  if(nVA+nAE===0 && nVend>0) alertas.push(['erro','Nenhum administrador no app: ninguém conseguirá autorizar auditorias pelo celular (pedido impresso fica travado).']);
   if(!ativos.length) alertas.push(['erro','Nenhuma modalidade de comissão/venda marcada.']);
   if(!d.semanasAcerto) alertas.push(['alerta','Semanas para acerto não informadas.']);
   if(tipos['Venda a Vista']==='Sim' && !d.clienteBalcao) alertas.push(['erro','Venda à vista só é liberada no app com o cliente balcão configurado.']);
+  if(tipos['Venda a Vista']==='Sim' && d.balcaoCpfOk!=='Sim') alertas.push(['alerta','Conferir se o cliente balcão está com o CPF 000.000.000-00.']);
   if(tipos['Venda Direta']==='Sim' && !d.vdEstorno) alertas.push(['alerta','Definir se a Venda Direta terá retirada do desconto fora do prazo (nova configuração).']);
   if(tipos['Venda Direta']==='Sim' && d.vdEstorno==='Sim') alertas.push(['alerta','Retirada do desconto da Venda Direta depende do script de banco da nova configuração rodar na unidade.']);
-  if(d.travaImpresso==='Sim' && nVA+nAE===0) alertas.push(['alerta','Pedido impresso travado sem administrador no app: alterações dependerão do escritório.']);
-  if(d.internet==='Sem sinal em boa parte da rota' && d.freqEnvio==='Só no fim da viagem') alertas.push(['alerta','Envio só no fim da viagem aumenta o risco de perda de dados se o aparelho tiver problema.']);
-  if(d.impressao==='Impressora térmica Bluetooth' && !d.modeloImpressora) alertas.push(['alerta','Informar o modelo da impressora para validar compatibilidade.']);
+  if(d.internet==='Sem sinal em boa parte da rota') alertas.push(['alerta','Rota com pouco sinal: reforçar que o envio é obrigatório a cada 12 horas.']);
+  if(!d.modeloImpressora) alertas.push(['alerta','Informar o modelo da impressora para validar compatibilidade.']);
   if(d.cpfGerado==='Sim') alertas.push(['alerta','CPF gerado: o aviso legal será impresso em todos os comprovantes.']);
-  if(d.bloqDebito==='Não' && d.cobraOutroVend==='Sim') alertas.push(['alerta','Cobrança entre vendedores sem bloqueio de cliente com débito: avaliar uso da lista negra.']);
 
   titulo('9. Pontos de atenção');
   if(!alertas.length) add('  Nenhum ponto de atenção identificado.');
