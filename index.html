@@ -224,7 +224,7 @@
       <div class="info">Informe os percentuais de comissão utilizados em cada tipo. Pode haver mais de um percentual por tipo; o vendedor escolhe a comissão da cliente no app.</div>
 
       <div class="com-box" data-tipo="Mercadoria">
-        <div class="head"><input type="checkbox" name="com_Mercadoria" value="Sim"><h4>Mercadoria</h4><small>Comissão paga em peças</small></div>
+        <div class="head"><input type="checkbox" name="com_Mercadoria" value="Sim"><h4>Mercadoria (condicional)</h4><small>Comissão paga em peças</small></div>
         <div class="body">
           <p class="hint">A comissão da cliente é paga em produtos: no acerto ela escolhe peças até o valor da comissão.</p>
           <div class="faixas-wrap"></div>
@@ -232,7 +232,7 @@
       </div>
 
       <div class="com-box" data-tipo="Dinheiro">
-        <div class="head"><input type="checkbox" name="com_Dinheiro" value="Sim"><h4>Dinheiro</h4><small>Comissão paga em valor</small></div>
+        <div class="head"><input type="checkbox" name="com_Dinheiro" value="Sim"><h4>Dinheiro (condicional)</h4><small>Comissão paga em valor</small></div>
         <div class="body">
           <p class="hint">A comissão é descontada em dinheiro do valor vendido no acerto.</p>
           <div class="faixas-wrap"></div>
@@ -477,6 +477,7 @@ function gerar(){
   const observ = v => { if(v) add('', '  Observação:', ...v.split('\n').map(l=>'    '+l)); };
 
   const tipos = { 'Mercadoria':d.com_Mercadoria, 'Dinheiro':d.com_Dinheiro, 'Venda Direta':d.com_VendaDireta, 'Venda a Vista':d.com_VendaVista };
+  const rotulo = { 'Mercadoria':'Mercadoria (condicional)', 'Dinheiro':'Dinheiro (condicional)', 'Venda Direta':'Venda Direta (condicional)', 'Venda a Vista':'Venda à Vista' };
   const ativos = Object.keys(tipos).filter(t=>tipos[t]==='Sim');
   const nVend = +d.qtdVendedores||0, nVA = +d.qtdVendAdm||0, nAE = +d.qtdAdmEsc||0;
 
@@ -512,11 +513,11 @@ function gerar(){
   observ(d.obs_ciclo);
 
   titulo('3. Comissões e modalidades de venda');
-  linha('Modalidades utilizadas', ativos.length? ativos.join(', ') : '— nenhuma marcada —');
+  linha('Modalidades utilizadas', ativos.length? ativos.map(t=>rotulo[t]).join(', ') : '— nenhuma marcada —');
   ativos.forEach(t=>{
-    add('', `  [${t}]`);
+    add('', `  [${rotulo[t]}]`);
     const fx = (d.faixas[t]||[]).filter(x=>x.perc!=='');
-    if(!fx.length){ add('    (percentual não informado)'); alertas.push(['erro',`Comissão "${t}" marcada sem percentual informado.`]); }
+    if(!fx.length){ add('    (percentual não informado)'); alertas.push(['erro',`Comissão "${rotulo[t]}" marcada sem percentual informado.`]); }
     else add(`    Percentuais: ${fx.map(x=>x.perc+'%').join(' · ')}`);
     if(t==='Venda Direta'){
       add(`    Retirar desconto se pago fora do prazo: ${sn(d.vdEstorno)}`);
