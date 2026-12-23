@@ -302,9 +302,8 @@
 
   <!-- 7 -->
   <section class="card" id="s-campo" data-titulo="Operação em campo">
-    <div class="card-h"><div class="num">7</div><div><h2>Operação em campo</h2><p>Impressão e internet nas rotas</p></div></div>
+    <div class="card-h"><div class="num">7</div><div><h2>Operação em campo</h2><p>Texto de impressão e internet nas rotas</p></div></div>
     <div class="card-b">
-      <div class="q"><label class="l">Modelo da impressora Bluetooth</label><input type="text" name="modeloImpressora" placeholder="Ex.: modelo / marca da impressora térmica"></div>
       <div class="q"><label class="l">Texto fixo no rodapé do pedido impresso</label><textarea name="textoImpressao" placeholder="Ex.: termos do condicional, telefone da empresa"></textarea></div>
       <div class="q"><label class="l">Qualidade da internet nas rotas</label>
         <div class="opts">
@@ -542,7 +541,6 @@ function gerar(){
   observ(d.obs_fin);
 
   titulo('6. Operação em campo');
-  linha('Impressora', nv(d.modeloImpressora));
   linha('Texto no rodapé do pedido', nv(d.textoImpressao));
   linha('Internet nas rotas', nv(d.internet));
   observ(d.obs_campo);
@@ -580,7 +578,6 @@ function gerar(){
   if(tipos['Venda Direta']==='Sim' && !d.vdEstorno) alertas.push(['alerta','Definir se a Venda Direta terá retirada do desconto fora do prazo (nova configuração).']);
   if(tipos['Venda Direta']==='Sim' && d.vdEstorno==='Sim') alertas.push(['alerta','Retirada do desconto da Venda Direta depende do script de banco da nova configuração rodar na unidade.']);
   if(d.internet==='Sem sinal em boa parte da rota') alertas.push(['alerta','Rota com pouco sinal: reforçar que o envio é obrigatório a cada 12 horas.']);
-  if(!d.modeloImpressora) alertas.push(['alerta','Informar o modelo da impressora para validar compatibilidade.']);
   if(d.cpfGerado==='Sim') alertas.push(['alerta','CPF gerado: o aviso legal será impresso em todos os comprovantes.']);
 
   titulo('9. Pontos de atenção');
