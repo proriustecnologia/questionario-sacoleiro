@@ -262,8 +262,6 @@
             <p class="hint">O cliente balcão precisa estar cadastrado com o CPF <b>000.000.000-00</b>.</p>
             <input type="text" name="clienteBalcao" placeholder="Código do cliente balcão" style="max-width:260px">
             <div class="opts" style="margin-top:8px"><label><input type="checkbox" name="balcaoCpfOk" value="Sim">CPF do cliente balcão conferido (000.000.000-00)</label></div></div>
-          <div class="q"><label class="l">Registrar o nome do comprador na venda à vista?</label>
-            <div class="opts"><label><input type="radio" name="vvComprador" value="Sim">Sim</label><label><input type="radio" name="vvComprador" value="Não">Não</label></div></div>
         </div>
       </div>
 
@@ -527,7 +525,6 @@ function gerar(){
     }
     if(t==='Venda a Vista'){
       add(`    Cliente balcão: ${nv(d.clienteBalcao)} · CPF 000.000.000-00 conferido: ${d.balcaoCpfOk==='Sim'?'SIM':'NÃO'}`);
-      add(`    Registrar nome do comprador: ${sn(d.vvComprador)}`);
     }
   });
   linha('Remuneração do vendedor', nv(d.comissaoVendedor));
